@@ -5,6 +5,7 @@ import { SESSION_COOKIE } from "@/lib/auth";
 // Next 16의 proxy (구 middleware) — 인증 라우트 가드
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (pathname === "/api/health" && req.method === "GET") return NextResponse.next();
 
   const secret = process.env.AUTH_SECRET;
   // secret이 없으면 절대 통과시키지 않음 (설정 누락 시 잠금)
